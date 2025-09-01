@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WhatsApp Unban Tool</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Arial", sans-serif;
+        background: linear-gradient(135deg, #0b0f0c 0%, #121a13 100%);
+        color: #d4f8d4;
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+      }
+
+      .container {
+        background: rgba(0, 20, 0, 0.6);
+        border-radius: 20px;
+        padding: 40px;
+        max-width: 600px;
+        width: 100%;
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(37, 211, 102, 0.4);
+        box-shadow: 0 20px 40px rgba(0, 50, 0, 0.6);
+      }
+
+      h1 {
+        text-align: center;
+        font-size: 2.5rem;
+        margin-bottom: 40px;
+        background: linear-gradient(45deg, #a8f0c2, #25d366);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+      }
+
+      .form-group {
+        margin-bottom: 25px;
+      }
+
+      label {
+        display: block;
+        margin-bottom: 8px;
+        font-weight: bold;
+        font-size: 1.1rem;
+        color: #b7f5c0;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+      }
+
+      select,
+      input {
+        width: 100%;
+        padding: 15px;
+        border: 2px solid rgba(37, 211, 102, 0.3);
+        border-radius: 10px;
+        background: rgba(0, 40, 0, 0.4);
+        color: #d4f8d4;
+        font-size: 1rem;
+        transition: all 0.3s ease;
+      }
+
+      select:focus,
+      input:focus {
+        outline: none;
+        border-color: #25d366;
+        box-shadow: 0 0 20px rgba(37, 211, 102, 0.6);
+      }
+
+      select option {
+        background: #0b0f0c;
+        color: #d4f8d4;
+        padding: 10px;
+      }
+
+      input::placeholder {
+        color: rgba(200, 255, 200, 0.6);
+      }
+
+      .divider {
+        height: 2px;
+        background: linear-gradient(90deg, transparent, #25d366, transparent);
+        margin: 30px 0;
+        border-radius: 1px;
+      }
+
+      .send-button {
+        width: 100%;
+        padding: 18px;
+        background: linear-gradient(45deg, #25d366, #0f803f);
+        border: none;
+        border-radius: 12px;
+        color: white;
+        font-size: 1.2rem;
+        font-weight: bold;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        margin-top: 20px;
+      }
+
+      .send-button:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 30px rgba(37, 211, 102, 0.6);
+      }
+
+      .send-button:active {
+        transform: translateY(0);
+      }
+
+      .footer {
+        text-align: center;
+        margin-top: 40px;
+        padding-top: 20px;
+        border-top: 1px solid rgba(37, 211, 102, 0.3);
+      }
+
+      .footer p {
+        color: rgba(200, 255, 200, 0.7);
+        font-size: 0.9rem;
+        margin-bottom: 10px;
+      }
+
+      .whatsapp-link {
+        color: #25d366;
+        text-decoration: none;
+        font-weight: bold;
+        transition: color 0.3s ease;
+      }
+
+      .whatsapp-link:hover {
+        color: #0f803f;
+      }
+
+      .prompt-info {
+        background: rgba(37, 211, 102, 0.1);
+        border: 1px solid rgba(37, 211, 102, 0.3);
+        border-radius: 8px;
+        padding: 15px;
+        margin-top: 10px;
+        font-size: 0.9rem;
+        color: rgba(200, 255, 200, 0.9);
+      }
+
+      .modal-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.85);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 1000;
+        padding: 20px;
+      }
+
+      .modal {
+        background: linear-gradient(135deg, #121a13 0%, #0b0f0c 100%);
+        border-radius: 20px;
+        padding: 30px;
+        max-width: 500px;
+        width: 100%;
+        border: 2px solid rgba(37, 211, 102, 0.3);
+        box-shadow: 0 30px 60px rgba(0, 50, 0, 0.6);
+        text-align: center;
+        animation: modalSlideIn 0.3s ease-out;
+      }
+
+      @keyframes modalSlideIn {
+        from {
+          opacity: 0;
+          transform: translateY(-50px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .modal h2 {
+        color: #25d366;
+        font-size: 1.8rem;
+        margin-bottom: 20px;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+      }
+
+      .modal p {
+        color: rgba(220, 255, 220, 0.9);
+        font-size: 1rem;
+        line-height: 1.6;
+        margin-bottom: 25px;
+        text-align: left;
+      }
+
+      .modal-buttons {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+
+      .modal-button {
+        padding: 12px 20px;
+        border: none;
+        border-radius: 8px;
+        font-weight: bold;
+        font-size: 0.9rem;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        flex: 1;
+        min-width: 120px;
+      }
+
+      .btn-telegram {
+        background: linear-gradient(45deg, #00b894, #006f46);
+        color: white;
+      }
+
+      .btn-telegram:hover {
+        background: linear-gradient(45deg, #006f46, #00452b);
+        transform: translateY(-2px);
+      }
+
+      .btn-whatsapp {
+        background: linear-gradient(45deg, #25d366, #0f803f);
+        color: white;
+      }
+
+      .btn-whatsapp:hover {
+        background: linear-gradient(45deg, #0f803f, #0a502a);
+        transform: translateY(-2px);
+      }
+
+      .btn-cancel {
+        background: rgba(0, 40, 0, 0.4);
+        color: #d4f8d4;
+        border: 2px solid rgba(37, 211, 102, 0.3);
+      }
+
+      .btn-cancel:hover {
+        background: rgba(0, 60, 0, 0.6);
+        transform: translateY(-2px);
+      }
+
+      .hidden {
+        display: none;
+      }
+
+      @media (max-width: 768px) {
+        .container {
+          padding: 20px;
+        }
+
+        h1 {
+          font-size: 2rem;
+        }
+
+        .modal {
+          padding: 20px;
+        }
+
+        .modal h2 {
+          font-size: 1.5rem;
+        }
+
+        .modal-buttons {
+          flex-direction: column;
+        }
+
+        .modal-button {
+          min-width: auto;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Welcome Modal -->
+    <div class="modal-overlay" id="welcomeModal">
+      <div class="modal">
+        <h2>Welcome to WhatsApp Unban Tool</h2>
+        <p>
+          This tool helps you compose professional appeals that are more likely
+          to get a positive response from WhatsApp support team.
+        </p>
+        <div class="modal-buttons">
+          <button class="modal-button btn-telegram" onclick="joinTelegram()">
+            Join Telegram
+          </button>
+          <button class="modal-button btn-whatsapp" onclick="joinWhatsApp()">
+            Join WhatsApp
+          </button>
+          <button class="modal-button btn-cancel" onclick="closeModal()">
+            Continue
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="container">
+      <h1>&#120454;&#120465;&#120458;&#120477;&#120476;&#120432;&#120473;&#120473; &#120452;&#120471;&#120459;&#120458;&#120471; &#120451;&#120472;&#120472;&#120469;</h1>
+
+      <div class="form-group">
+        <label for="banType">Select Appeal Type:</label>
+        <select id="banType">
+          <option value="permanent">Permanent Unban Appeal</option>
+          <option value="normal">Normal Unban Appeal</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="phoneNumber">Enter Your Banned Phone Number:</label>
+        <input type="tel" id="phoneNumber" placeholder="e.g., +1234567890" required>
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="form-group">
+        <label for="promptSelect">Select Appeal Template:</label>
+        <select id="promptSelect" onchange="showPromptInfo()">
+          <option value="0">Prompt 1: Standard Unban Request</option>
+          <option value="1">Prompt 2: Mistaken Ban Appeal</option>
+          <option value="2">Prompt 3: Policy Compliance Promise</option>
+          <option value="3">Prompt 4: Account Review Request</option>
+          <option value="4">Prompt 5: Terms Violation Appeal</option>
+          <option value="5">Prompt 6: Final Chance Request</option>
+        </select>
+        <div class="prompt-info" id="promptInfo">
+          This template provides a professional standard appeal format to
+          WhatsApp support.
+        </div>
+      </div>
+
+      <button class="send-button" onclick="sendAppeal()">
+        Send Appeal Request
+      </button>
+
+      <div class="footer">
+        <p>FreenetHubz | XP Tools | &copy; 2025 | Secure &amp; Private</p>
+        <a class="whatsapp-link" href="#" onclick="openHelp()">Need Help? Contact Support</a>
+      </div>
+    </div>
+
+    <script>
+      const promptTemplates = [
+        {
+          subject: "WhatsApp Account Appeal - Standard Unban Request",
+          body: `Dear WhatsApp Support Team,\n\nI am writing to formally request the review and restoration of my WhatsApp account associated with phone number: [PHONE_NUMBER].\n\nMy account was recently suspended, and I believe this may have been due to a misunderstanding or technical error. I have been a loyal WhatsApp user and have always strived to follow the platform's terms of service and community guidelines.\n\nAccount Details:\n- Phone Number: [PHONE_NUMBER]\n- Ban Type: [BAN_TYPE]\n- Approximate Ban Date: [Please specify if known]\n\nI kindly request that you review my account status and consider restoring my access. I am committed to maintaining compliance with all WhatsApp policies going forward.\n\nThank you for your time and consideration. I look forward to your response.\n\nBest regards,\n[Your Name]`,
+          info: "This template provides a professional standard appeal format to WhatsApp support.",
+        },
+        {
+          subject: "WhatsApp Account Appeal - Mistaken Ban Review",
+          body: `Dear WhatsApp Support Team,\n\nI am contacting you regarding what I believe to be a mistaken ban on my WhatsApp account linked to phone number: [PHONE_NUMBER].\n\nI believe my account was banned in error, as I have not violated any of WhatsApp's terms of service or community guidelines. I use WhatsApp primarily for personal communication with family and friends, and I am careful to follow all platform rules.\n\nAccount Information:\n- Phone Number: [PHONE_NUMBER]\n- Ban Type: [BAN_TYPE]\n- I have not engaged in spam, harassment, or any prohibited activities\n\nI respectfully request that you review my account and the circumstances that led to this ban. I am confident that upon investigation, you will find that this was indeed a mistake.\n\nI would greatly appreciate the restoration of my account, as WhatsApp is an essential communication tool for me to stay connected with my loved ones.\n\nThank you for your understanding and assistance.\n\nSincerely,\n[Your Name]`,
+          info: "Use this template if you believe your ban was issued by mistake or error.",
+        },
+        {
+          subject: "WhatsApp Account Appeal - Policy Compliance Commitment",
+          body: `Dear WhatsApp Support Team,\n\nI am writing to appeal the ban on my WhatsApp account (phone number: [PHONE_NUMBER]) and to demonstrate my commitment to full compliance with WhatsApp's policies.\n\nI acknowledge that my account was suspended, and I want to take this opportunity to reaffirm my understanding of and commitment to WhatsApp's terms of service and community guidelines.\n\nMy Commitment:\n- Phone Number: [PHONE_NUMBER]\n- Ban Type: [BAN_TYPE]\n- I commit to strictly following all WhatsApp policies\n- I will not engage in any prohibited activities\n- I will report any suspicious or inappropriate content I encounter\n- I will use WhatsApp solely for legitimate communication purposes\n\nI have taken time to thoroughly review WhatsApp's terms of service and community guidelines to ensure I fully understand what is expected of users. I am committed to being a responsible member of the WhatsApp community.\n\nI kindly request that you consider giving me another opportunity to use WhatsApp while adhering to all platform rules.\n\nThank you for your consideration.\n\nRespectfully,\n[Your Name]`,
+          info: "This template emphasizes your commitment to following WhatsApp's policies going forward.",
+        },
+        {
+          subject: "WhatsApp Account Review Request - Ban Appeal",
+          body: `Dear WhatsApp Review Team,\n\nI am formally requesting a comprehensive review of the ban placed on my WhatsApp account associated with phone number: [PHONE_NUMBER].\n\nI would like to request a thorough review of my account activity and the circumstances that led to the suspension. I believe that a detailed examination of my usage patterns and communication history will demonstrate that I have been using the platform appropriately.\n\nReview Request Details:\n- Phone Number: [PHONE_NUMBER]\n- Ban Type: [BAN_TYPE]\n- Request for: Complete account activity review\n- Willing to provide: Any additional information you may require\n\nI am confident that a fair and thorough review will show that my account should be restored. I have always used WhatsApp for legitimate communication purposes and have not engaged in any activities that would violate the platform's terms.\n\nI am prepared to cooperate fully with any additional verification processes you may require and am committed to maintaining strict compliance with all WhatsApp policies.\n\nI appreciate your time and look forward to a positive resolution.\n\nThank you,\n[Your Name]`,
+          info: "This template requests a comprehensive review of your account and ban circumstances.",
+        },
+        {
+          subject: "WhatsApp Terms Violation Appeal - Account Restoration Request",
+          body: `Dear WhatsApp Appeals Team,\n\nI am writing to appeal the suspension of my WhatsApp account (phone number: [PHONE_NUMBER]) and to address any potential terms violations that may have occurred.\n\nIf my account was suspended due to a terms violation, I want to acknowledge this and demonstrate my understanding of proper WhatsApp usage. I have since educated myself thoroughly on the platform's guidelines and am committed to full compliance.\n\nAppeal Details:\n- Phone Number: [PHONE_NUMBER]\n- Ban Type: [BAN_TYPE]\n- I acknowledge the importance of following all platform rules\n- I have reviewed and now fully understand WhatsApp's terms of service\n- I commit to using WhatsApp only for appropriate communication\n\nI understand the importance of maintaining a safe and respectful environment for all WhatsApp users. If I inadvertently violated any terms, I sincerely apologize and assure you that such incidents will not occur again.\n\nI am requesting a second chance to demonstrate that I can be a responsible and compliant user of the WhatsApp platform.\n\nThank you for considering my appeal.\n\nSincerely,\n[Your Name]`,
+          info: "Use this template if you acknowledge a potential violation and want to demonstrate change.",
+        },
+        {
+          subject: "WhatsApp Final Appeal - Last Chance Request",
+          body: `Dear WhatsApp Support Leadership,\n\nI am submitting this final appeal for the restoration of my WhatsApp account associated with phone number: [PHONE_NUMBER].\n\nI understand the severity of account suspensions and the importance of maintaining platform integrity. This is my sincere and final request for consideration of my account restoration.\n\nFinal Appeal Details:\n- Phone Number: [PHONE_NUMBER]\n- Ban Type: [BAN_TYPE]\n- This is my final appeal submission\n- I have thoroughly reviewed all WhatsApp policies\n- I am fully committed to exemplary platform behavior\n\nI want to emphasize my genuine need for WhatsApp access, as
